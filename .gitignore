@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+out/
+dist/
+build/
+
+# environment (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# logs and caches
+*.log
+npm-debug.log*
+.eslintcache
+*.tsbuildinfo
+next-env.d.ts
+
+# test and audit reports
+coverage/
+.lighthouseci/
+playwright-report/
+test-results/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
