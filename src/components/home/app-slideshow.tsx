@@ -27,8 +27,8 @@ const ROTATE_MS = 10_000;
  * is on screen. A choice by hand restarts the 10 seconds. The pause button
  * stops it for good (WCAG 2.2.2), and keyboard focus inside holds it, so a
  * keyboard user is never moved on. Reduced motion keeps the rotation: its
- * cross-fade already is the reduced-motion form. While it plays, the selected
- * row's hairline fills over the 10 seconds; the bar mounts with the timer, so
+ * cross-fade already is the reduced-motion form. While it plays, the hairline
+ * above the list fills over the 10 seconds; the bar mounts with the timer, so
  * both always start together.
  */
 export function AppSlideshow({ project, locale }: { project: Project; locale: Locale }) {
@@ -177,50 +177,54 @@ export function AppSlideshow({ project, locale }: { project: Project; locale: Lo
         <span className="sr-only" aria-live={playing && !held ? "off" : "polite"}>
           {current.name}
         </span>
-        <ul
-          role="tablist"
-          aria-labelledby={`${id}-label`}
-          onKeyDown={onTabKey}
-          className="mt-3 grid border-t border-line sm:grid-cols-2 sm:gap-x-10"
-        >
-          {parts.map((part, i) => {
-            const active = i === index;
-            return (
-              <li key={part.name} role="presentation">
-                <button
-                  ref={(el) => {
-                    tabs.current[i] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={tabId(i)}
-                  aria-selected={active}
-                  aria-controls={panelId}
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => show(i)}
-                  className={`slide-tab group relative flex w-full items-center justify-between gap-6 border-b py-3.5 text-left lg:py-[clamp(0.625rem,1.6vh,1rem)] ${
-                    active && !running ? "border-ink" : "border-line"
-                  }`}
-                >
-                  {/* Mounted with the timer (same deps), so it restarts whenever the 10 seconds do. */}
-                  {active && running ? (
-                    <span aria-hidden="true" className="slide-progress" style={{ animationDuration: `${ROTATE_MS}ms` }} />
-                  ) : null}
-                  <Wordmark
-                    src={part.wordmark}
-                    name={part.name}
-                    className={`h-[1.125rem] transition-opacity duration-300 ${active ? "opacity-100" : "opacity-60 group-hover:opacity-100"}`}
-                  />
-                  <SameSize
-                    locale={locale}
-                    className={`text-right text-sm transition-colors duration-300 ${active ? "text-mark" : "text-dim group-hover:text-mark"}`}
-                    render={(l) => part.label[l]}
-                  />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="relative mt-3">
+          <ul
+            role="tablist"
+            aria-labelledby={`${id}-label`}
+            onKeyDown={onTabKey}
+            className="grid border-t border-line sm:grid-cols-2 sm:gap-x-10"
+          >
+            {parts.map((part, i) => {
+              const active = i === index;
+              return (
+                <li key={part.name} role="presentation">
+                  <button
+                    ref={(el) => {
+                      tabs.current[i] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={tabId(i)}
+                    aria-selected={active}
+                    aria-controls={panelId}
+                    tabIndex={active ? 0 : -1}
+                    onClick={() => show(i)}
+                    className={`slide-tab group relative flex w-full items-center justify-between gap-6 border-b py-3.5 text-left lg:py-[clamp(0.625rem,1.6vh,1rem)] ${
+                      active ? "border-ink" : "border-line"
+                    }`}
+                  >
+                    <Wordmark
+                      src={part.wordmark}
+                      name={part.name}
+                      className={`h-[1.125rem] transition-opacity duration-300 ${active ? "opacity-100" : "opacity-60 group-hover:opacity-100"}`}
+                    />
+                    <SameSize
+                      locale={locale}
+                      className={`text-right text-sm transition-colors duration-300 ${active ? "text-mark" : "text-dim group-hover:text-mark"}`}
+                      render={(l) => part.label[l]}
+                    />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          {/* The progress bar on the hairline above the list. Mounted with the
+              timer (same condition, keyed by slide), so it restarts whenever the
+              10 seconds do. Outside the ul, which may only hold its rows. */}
+          {running ? (
+            <span key={index} aria-hidden="true" className="slide-progress" style={{ animationDuration: `${ROTATE_MS}ms` }} />
+          ) : null}
+        </div>
       </div>
     </section>
   );
