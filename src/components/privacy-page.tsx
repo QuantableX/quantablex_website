@@ -8,6 +8,7 @@ import { ui } from "@/content/ui";
 import { path } from "@/lib/i18n";
 import { useLocale } from "@/lib/use-locale";
 import { ArrowRight } from "@/components/icons";
+import { LanguageSwitch } from "@/components/language-switch";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Wordmark, brandWordmark } from "@/components/wordmark";
@@ -52,13 +53,16 @@ export function PrivacyPage() {
           <Link href={path("home", locale)} aria-label={site.name} className="py-3">
             <Wordmark src={brandWordmark} name={site.name} className="h-5 sm:h-6" />
           </Link>
-          <ThemeSwitch locale={locale} className="-mr-2.5" />
+          <div className="flex items-center gap-1 sm:gap-6">
+            <LanguageSwitch locale={locale} route="privacy" className="pl-3 text-ink sm:pl-0" />
+            <ThemeSwitch locale={locale} className="-mr-2.5" />
+          </div>
         </div>
       </header>
       <main id="main" className="mx-auto w-full max-w-[90rem] px-4 pb-24 pt-16 sm:px-8 lg:px-14 lg:pt-24">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,20rem)_minmax(0,44rem)] lg:gap-20">
           <div>
-            <h1 className="text-4xl font-medium tracking-tight text-ink sm:text-5xl">{policy.title}</h1>
+            <h1 className="text-4xl font-medium tracking-tight text-ink [overflow-wrap:break-word] sm:text-5xl">{policy.heading ?? policy.title}</h1>
             <p className="mt-6 text-sm text-muted">{policy.updated}</p>
           </div>
           <div>

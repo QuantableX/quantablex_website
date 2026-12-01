@@ -12,6 +12,8 @@ export type PrivacySection = { heading: string; body: string[] };
 
 export type PrivacyPolicy = {
   title: string;
+  /** The title as set on the page, with soft hyphens (­) where a long word may break. */
+  heading?: string;
   intro: string;
   updated: string;
   sections: PrivacySection[];
@@ -22,6 +24,7 @@ const { name } = site.owner;
 export const privacy: Record<Locale, PrivacyPolicy> = {
   de: {
     title: "Datenschutzerklärung",
+    heading: "Datenschutz­erklärung",
     intro:
       "Diese Website ist eine persönliche Portfolio-Seite. Sie setzt keine Cookies, verwendet kein Tracking und keine Analyse-Tools und bindet keine Inhalte von Drittanbietern ein.",
     updated: "Stand: November 2026",
