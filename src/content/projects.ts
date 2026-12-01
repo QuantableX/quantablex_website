@@ -53,19 +53,19 @@ export const projects: Project[] = [
         label: { en: "Notes, flow and finance", de: "Notizen, Flow und Finanzen" },
       },
       {
-        name: "QuantSpace",
-        wordmark: "/brand/wordmarks/QuantSpace.png",
-        label: { en: "Code, canvas and console", de: "Code, Canvas und Konsole" },
+        name: "QuantView",
+        wordmark: "/brand/wordmarks/QuantView.png",
+        label: { en: "Terminal, scripts and Algo", de: "Terminal, Skripte und Algo" },
       },
       {
         name: "QuantAgent",
         wordmark: "/brand/wordmarks/QuantAgent.png",
-        label: { en: "Pilot, MCP and memory for AI agents", de: "Pilot, MCP und Gedächtnis für KI-Agenten" },
+        label: { en: "Pilot, MCP and AI-Memory", de: "Pilot, MCP und KI-Gedächtnis" },
       },
       {
-        name: "QuantView",
-        wordmark: "/brand/wordmarks/QuantView.png",
-        label: { en: "Terminal, scripts and algo trading", de: "Terminal, Skripte und Algo-Trading" },
+        name: "QuantSpace",
+        wordmark: "/brand/wordmarks/QuantSpace.png",
+        label: { en: "Code, canvas and console", de: "Code, Canvas und Konsole" },
       },
     ],
     links: [
