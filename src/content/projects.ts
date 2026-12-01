@@ -37,7 +37,7 @@ export const projects: Project[] = [
       },
     },
     summary: {
-      en: "One desktop application\nAll of the tools you need",
+      en: "One Desktop Application\nAll of the Tools You Need",
       de: "Eine Desktop-Applikation\nAlle Tools, die Sie brauchen",
     },
     description: {
