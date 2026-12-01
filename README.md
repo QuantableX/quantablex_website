@@ -39,7 +39,7 @@ The code is licensed under the [MIT License](LICENSE).
 
 The license does not cover the brand and the content. These remain all rights reserved:
 
-- the names, logos and wordmarks of QuantableX and its products (`public/brand/`, `src/app/icon.png`)
+- the names, logos and wordmarks of QuantableX and its products (`public/brand/`, `src/app/icon1.png`, `src/app/icon2.svg`)
 - the screenshots (`public/images/`)
 - the written texts of the site, including the privacy policy (`src/content/`)
 

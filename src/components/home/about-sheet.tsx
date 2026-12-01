@@ -15,8 +15,8 @@ export function AboutSheet({ locale }: { locale: Locale }) {
               {t.heading}
             </h2>
             <div className="mt-8 max-w-[44ch] space-y-5 text-lg leading-relaxed text-mark">
-              {t.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {t.body.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
               ))}
             </div>
           </div>
@@ -35,8 +35,8 @@ export function AboutSheet({ locale }: { locale: Locale }) {
                     {stage}
                   </h4>
                   <ul className="mt-2 sm:mt-0 sm:grid sm:grid-rows-subgrid sm:[grid-row:span_var(--items)]">
-                    {t.tools[stage].map((tool) => (
-                      <li key={tool} className="border-b border-line py-3 text-mark lg:py-[clamp(0.625rem,1.8vh,1rem)] lg:text-lg">
+                    {t.tools[stage].map((tool, i) => (
+                      <li key={i} className="border-b border-line py-3 text-mark lg:py-[clamp(0.625rem,1.8vh,1rem)] lg:text-lg">
                         {tool}
                       </li>
                     ))}

@@ -1,7 +1,9 @@
+"use client";
+
 import { home } from "@/content/home";
 import { projects } from "@/content/projects";
 import { ui } from "@/content/ui";
-import type { Locale } from "@/lib/i18n";
+import { useLocale } from "@/lib/use-locale";
 import { AboutSheet } from "@/components/home/about-sheet";
 import { ContactSheet } from "@/components/home/contact-sheet";
 import { HeroSheet } from "@/components/home/hero-sheet";
@@ -13,8 +15,10 @@ import { SiteHeader } from "@/components/site-header";
  * The start page is a stack of full-screen sheets: the brand, one sheet per
  * project, about, contact. Each scroll turns to the next sheet (see .sheet in
  * globals.css). Projects come from src/content/projects.ts.
+ * A client component so the language can switch live (see LanguageSwitch).
  */
-export function HomePage({ locale }: { locale: Locale }) {
+export function HomePage() {
+  const locale = useLocale();
   const nav = ui[locale].nav;
   const firstProjectId = projects[0]?.slug ?? "about";
   const pagerItems = [
