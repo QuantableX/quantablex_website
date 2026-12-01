@@ -18,7 +18,7 @@ export function ProjectSheet({ project, locale }: { project: Project; locale: Lo
             <h2 id={headingId}>
               <Wordmark src={project.wordmark.src} name={project.name} className="h-[clamp(1.75rem,1rem+3.5vw,3.25rem)] lg:h-[clamp(2rem,5.5vh,3.25rem)]" />
             </h2>
-            <p className="mt-8 text-[clamp(1.375rem,0.9rem+1.5vw,2.125rem)] font-normal leading-[1.25] text-ink lg:mt-[clamp(1.25rem,3.5vh,2.5rem)] lg:text-[clamp(1.25rem,2.6vh+0.3vw,2.125rem)]">
+            <p className="mt-8 whitespace-pre-line text-[clamp(1.375rem,0.9rem+1.5vw,2.125rem)] font-normal leading-[1.25] text-ink lg:mt-[clamp(1.25rem,3.5vh,2.5rem)] lg:text-[clamp(1.25rem,2.6vh+0.3vw,2.125rem)]">
               {project.summary[locale]}
             </p>
             <p className="mt-5 max-w-[46ch] leading-relaxed text-muted">{project.description[locale]}</p>
