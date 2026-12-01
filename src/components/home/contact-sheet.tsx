@@ -48,7 +48,7 @@ export function ContactSheet({ locale }: { locale: Locale }) {
             </p>
             <div className="flex items-center gap-8">
               <Link href={path("privacy", locale)} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">
-                <SameSize locale={locale} render={(l) => ui[l].footer.privacy} />
+                <SameSize locale={locale} className="text-right" render={(l) => ui[l].footer.privacy} />
               </Link>
               <LanguageSwitch locale={locale} route="home" className="text-ink" />
             </div>
