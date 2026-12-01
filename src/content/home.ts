@@ -10,7 +10,7 @@ type HomeCopy = {
   stageLines: Record<Stage, string>;
   seeWork: string;
   sections: string;
-  project: { stack: string; platforms: string; parts: string; previous: string; next: string };
+  project: { stack: string; platforms: string; parts: string; previous: string; next: string; pause: string; play: string };
   about: { heading: string; body: string[]; toolsLabel: string; tools: Record<Stage, string[]> };
   contact: { body: string; github: string; linkedin: string };
 };
@@ -25,7 +25,7 @@ export const home: Record<Locale, HomeCopy> = {
     },
     seeWork: "See the work",
     sections: "Sections",
-    project: { stack: "Stack", platforms: "Platforms", parts: "Selected apps", previous: "Previous app", next: "Next app" },
+    project: { stack: "Stack", platforms: "Platforms", parts: "Selected apps", previous: "Previous app", next: "Next app", pause: "Pause slideshow", play: "Play slideshow" },
     about: {
       heading: "About\nQuantableX",
       body: [
@@ -54,7 +54,7 @@ export const home: Record<Locale, HomeCopy> = {
     },
     seeWork: "Zu den Projekten",
     sections: "Abschnitte",
-    project: { stack: "Stack", platforms: "Plattformen", parts: "Ausgewählte Apps", previous: "Vorherige App", next: "Nächste App" },
+    project: { stack: "Stack", platforms: "Plattformen", parts: "Ausgewählte Apps", previous: "Vorherige App", next: "Nächste App", pause: "Slideshow anhalten", play: "Slideshow abspielen" },
     about: {
       heading: "Über\nQuantableX",
       body: [

@@ -57,3 +57,19 @@ export function ChevronRight(props: SVGProps<SVGSVGElement>) {
     </Icon>
   );
 }
+
+export function Pause(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path d="M9 6v12M15 6v12" />
+    </Icon>
+  );
+}
+
+export function Play(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Icon {...props}>
+      <path d="M8 5.5v13l10.5-6.5z" strokeLinejoin="miter" />
+    </Icon>
+  );
+}

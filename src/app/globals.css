@@ -505,6 +505,21 @@ html[data-theme="light"] {
 
   /* ------------------------------ Controls ------------------------------ */
 
+  /* Project sheet on desktop (lg: utilities read these): the copy column keeps
+     the 90rem container's left edge, so it lines up with the header, while
+     the work column runs past the container towards the pager. --edge is the
+     container's gutter measured from the sheet edge; on the right it stops
+     5rem short of the edge, which keeps the pager ticks (the outer 3rem) clear. */
+  .project-grid {
+    --edge: max(3.5rem, calc((100% - 90rem) / 2 + 3.5rem));
+    --edge-right: min(var(--edge), 5rem);
+    --copy: clamp(22.5rem, calc((min(100vw, 90rem) - 10rem) * 0.41), 31rem);
+    /* Type in the copy column scales with it, so EN and DE keep the same
+       line count: the summary's longest DE line needs about 13.6em. */
+    --summary-size: min(clamp(1.375rem, 2.9vh + 0.35vw, 2.25rem), calc(var(--copy) / 14));
+    --lede-size: clamp(1rem, calc(var(--copy) / 27.4), 1.125rem);
+  }
+
   /* Project slideshow (AppSlideshow): the slides lie in one grid cell and
      cross-fade. A fade is also the reduced-motion form, so both paths share it. */
   .slide {

@@ -105,7 +105,7 @@ export const projects: Project[] = [
         },
       },
     ],
-    firstPart: "QuantAgent",
+    firstPart: "QuantZen",
     links: [
       {
         label: { en: "GitHub", de: "GitHub" },

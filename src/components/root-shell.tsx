@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { lexend } from "@/lib/fonts";
 import { LocaleSync, SkipLink } from "@/components/locale-sync";
+import { placeScript } from "@/lib/sheet-place";
 import { themeScript } from "@/lib/theme";
 
 /**
@@ -23,6 +24,8 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <SkipLink />
         <LocaleSync />
         {children}
+        {/* After the sheets, before the first paint: reload returns to the sheet in view. */}
+        <script dangerouslySetInnerHTML={{ __html: placeScript }} />
       </body>
     </html>
   );

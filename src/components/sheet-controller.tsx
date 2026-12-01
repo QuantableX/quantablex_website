@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { PAGING_QUERY, PLACE_KEY, type Place } from "@/lib/sheet-place";
 
 export type PagerItem = { id: string; label: string };
 
-/** Where whole-sheet paging applies: the sheets are exactly one screen there. */
-const PAGING_QUERY = "(min-width: 64rem) and (min-height: 40rem)";
 /** A new wheel gesture starts after this much quiet (trackpads keep firing). */
 const GESTURE_GAP_MS = 180;
+/** Only the document's first controller restores a reload's place; later mounts are client navigations. */
+let placeRestored = false;
+/** When Back/Forward last moved within the app; a mount right after it is a return to the start page. */
+let lastTraversal = -Infinity;
+if (typeof window !== "undefined") {
+  window.addEventListener("popstate", () => {
+    lastTraversal = performance.now();
+  });
+}
 
 function easeInOutCubic(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -49,6 +57,66 @@ export function SheetController({ items, label }: { items: PagerItem[]; label: s
       });
       return best;
     };
+
+    // Reload and Back return to the sheet that was in view. The browser's own
+    // restoration placed the page by an anchor element that the page turn's
+    // transforms move, so it landed between two sheets. So the place is saved
+    // whenever scrolling settles and when the page is left, and put back:
+    // - on reload or Back from another site, by placeScript before the first
+    //   paint (and below, as a fallback). The browser's restoration is off
+    //   ("manual") for that load only: set when the page is left, handed back
+    //   after load, so the privacy page keeps its own restoration;
+    // - on Back within the app (from the privacy page), when the start page
+    //   mounts again, over whatever the browser restored.
+    const savePlace = () => {
+      const list = sheets();
+      const i = media.matches ? index.current : list.findLastIndex((sheet) => sheet.offsetTop <= window.scrollY + 1);
+      const sheet = list[Math.max(0, i)];
+      if (!sheet) return;
+      const place: Place = { id: sheet.id, offset: media.matches ? 0 : Math.round(window.scrollY - sheet.offsetTop) };
+      try {
+        sessionStorage.setItem(PLACE_KEY, JSON.stringify(place));
+      } catch {
+        // Storage blocked: the page opens at the top or the link's sheet.
+      }
+    };
+    const onLeave = () => {
+      savePlace();
+      history.scrollRestoration = "manual";
+    };
+    const handBack = () => {
+      history.scrollRestoration = "auto";
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) handBack();
+    };
+    let handBackTimer = 0;
+    const onLoad = () => {
+      handBackTimer = window.setTimeout(handBack, 0);
+    };
+    const restorePlace = () => {
+      let place: Place | null = null;
+      try {
+        place = JSON.parse(sessionStorage.getItem(PLACE_KEY) ?? "null") as Place | null;
+      } catch {
+        place = null;
+      }
+      const sheet = place ? document.getElementById(place.id) : null;
+      if (place && sheet?.classList.contains("sheet")) {
+        window.scrollTo(0, sheet.offsetTop + (media.matches ? 0 : place.offset));
+      }
+    };
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (!placeRestored && (navigation?.type === "reload" || navigation?.type === "back_forward")) {
+      history.scrollRestoration = "manual";
+      restorePlace();
+    } else if (performance.now() - lastTraversal < 2000) {
+      restorePlace();
+    }
+    placeRestored = true;
+    let saveTimer = 0;
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
 
     let frame = 0;
     const goTo = (i: number) => {
@@ -128,6 +196,8 @@ export function SheetController({ items, label }: { items: PagerItem[]; label: s
 
     const onScroll = () => {
       if (!animating.current) markActive(nearest());
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(savePlace, 200);
     };
 
     const onResize = () => {
@@ -148,6 +218,8 @@ export function SheetController({ items, label }: { items: PagerItem[]; label: s
     document.addEventListener("focusin", onFocus);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
+    window.addEventListener("pagehide", onLeave);
+    window.addEventListener("pageshow", onPageShow);
     return () => {
       cancelAnimationFrame(frame);
       media.removeEventListener("change", applyMode);
@@ -157,6 +229,11 @@ export function SheetController({ items, label }: { items: PagerItem[]; label: s
       document.removeEventListener("focusin", onFocus);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("pagehide", onLeave);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(handBackTimer);
+      window.clearTimeout(saveTimer);
       delete root.dataset.paging;
       delete root.dataset.sheetTone;
     };

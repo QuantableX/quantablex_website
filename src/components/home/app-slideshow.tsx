@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { home } from "@/content/home";
 import type { Project } from "@/content/projects";
 import type { Locale } from "@/lib/i18n";
-import { ChevronLeft, ChevronRight } from "@/components/icons";
+import { ChevronLeft, ChevronRight, Pause, Play } from "@/components/icons";
 import { SameSize } from "@/components/same-size";
 import { Wordmark } from "@/components/wordmark";
 
@@ -13,13 +13,21 @@ type Part = NonNullable<Project["parts"]>[number];
 
 /** Distance (px) a horizontal swipe must travel before it changes the slide. */
 const SWIPE = 48;
+/** How long each slide stays while the slideshow plays on its own. */
+const ROTATE_MS = 10_000;
 
 /**
  * The parts of a project as a slideshow: one screenshot per part, stacked in
  * one grid cell and cross-faded, so the frame never changes size. The parts
  * list below is the tab list that picks the slide; arrows step through it and
  * a swipe on the image does the same on touch screens. The ARIA follows the
- * tabbed carousel pattern; nothing rotates on its own.
+ * tabbed carousel pattern.
+ *
+ * It plays on its own: every 10 seconds the next slide, while the slideshow
+ * is on screen. A choice by hand restarts the 10 seconds. The pause button
+ * stops it for good (WCAG 2.2.2), and keyboard focus inside holds it, so a
+ * keyboard user is never moved on. Reduced motion keeps the rotation: its
+ * cross-fade already is the reduced-motion form.
  */
 export function AppSlideshow({ project, locale }: { project: Project; locale: Locale }) {
   const t = home[locale].project;
@@ -31,6 +39,32 @@ export function AppSlideshow({ project, locale }: { project: Project; locale: Lo
   const tabId = (i: number) => `${id}-tab-${i}`;
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const [playing, setPlaying] = useState(true);
+  const [onScreen, setOnScreen] = useState(false);
+  const [held, setHeld] = useState(false);
+
+  // Rotate only while at least half of the slideshow is on screen.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.5 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // One timer per slide: any change of slide, by hand or by the timer, starts the next 10 seconds.
+  useEffect(() => {
+    if (!playing || !onScreen || held || count < 2) return;
+    const timer = window.setTimeout(() => setIndex((i) => (i + 1) % count), ROTATE_MS);
+    return () => window.clearTimeout(timer);
+  }, [index, playing, onScreen, held, count]);
+
+  // Keyboard focus (focus-visible) holds the rotation; a mouse click does not.
+  const onFocusIn = (event: FocusEvent<HTMLElement>) => setHeld(event.target.matches(":focus-visible"));
+  const onFocusOut = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false);
+  };
 
   const show = (next: number, focus = false) => {
     const target = (next + count) % count;
@@ -68,7 +102,13 @@ export function AppSlideshow({ project, locale }: { project: Project; locale: Lo
   const current = parts[index];
 
   return (
-    <section aria-roledescription="carousel" aria-label={`${project.name}: ${t.parts}`}>
+    <section
+      ref={root}
+      aria-roledescription="carousel"
+      aria-label={`${project.name}: ${t.parts}`}
+      onFocus={onFocusIn}
+      onBlur={onFocusOut}
+    >
       <figure className="project-frame relative">
         {/* The screenshots have no frame: their dark background fades into
             the page on every side (.blend). Each image carries extra dark
@@ -95,7 +135,7 @@ export function AppSlideshow({ project, locale }: { project: Project; locale: Lo
               height={part.image.height}
               sizes="(min-width: 1024px) 58vw, 100vw"
               draggable={false}
-              className={`slide block h-auto w-full [grid-area:1/1] lg:max-h-[min(54vh,calc(100dvh-22.5rem))] lg:w-auto lg:max-w-full ${
+              className={`slide block h-auto w-full [grid-area:1/1] lg:max-h-[min(62vh,calc(100dvh-21rem))] lg:w-auto lg:max-w-full ${
                 i === index ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             />
@@ -109,6 +149,15 @@ export function AppSlideshow({ project, locale }: { project: Project; locale: Lo
             {t.parts}
           </h3>
           <div className="-my-3 -mr-3 flex items-center">
+            <button
+              type="button"
+              aria-controls={panelId}
+              aria-label={playing ? t.pause : t.play}
+              onClick={() => setPlaying((on) => !on)}
+              className="slide-arrow"
+            >
+              {playing ? <Pause className="size-5" /> : <Play className="size-4" />}
+            </button>
             <button type="button" aria-controls={panelId} aria-label={t.previous} onClick={() => show(index - 1)} className="slide-arrow">
               <ChevronLeft className="size-5" />
             </button>
@@ -120,8 +169,9 @@ export function AppSlideshow({ project, locale }: { project: Project; locale: Lo
             </button>
           </div>
         </div>
-        {/* Screen readers hear which app the arrows or a swipe brought up. */}
-        <span className="sr-only" aria-live="polite">
+        {/* Screen readers hear which app the arrows or a swipe brought up;
+            while it plays on its own, the region is quiet (carousel pattern). */}
+        <span className="sr-only" aria-live={playing && !held ? "off" : "polite"}>
           {current.name}
         </span>
         <ul
