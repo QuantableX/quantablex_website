@@ -10,7 +10,7 @@ type HomeCopy = {
   stageLines: Record<Stage, string>;
   seeWork: string;
   sections: string;
-  project: { stack: string; platforms: string; parts: string };
+  project: { stack: string; platforms: string; parts: string; previous: string; next: string };
   about: { heading: string; body: string[]; toolsLabel: string; tools: Record<Stage, string[]> };
   contact: { body: string; github: string; linkedin: string };
 };
@@ -25,7 +25,7 @@ export const home: Record<Locale, HomeCopy> = {
     },
     seeWork: "See the work",
     sections: "Sections",
-    project: { stack: "Stack", platforms: "Platforms", parts: "Selected apps" },
+    project: { stack: "Stack", platforms: "Platforms", parts: "Selected apps", previous: "Previous app", next: "Next app" },
     about: {
       heading: "About\nQuantableX",
       body: [
@@ -35,7 +35,7 @@ export const home: Record<Locale, HomeCopy> = {
       toolsLabel: "Tools by stage",
       tools: {
         Design: ["UI/UX design", "Design systems", "Branding and logos", "Interfaces for web and desktop", "Motion and interaction design"],
-        Develop: ["Full-stack development", "Frontend development", "Backend development", "Cross-platform desktop apps", "APIs and integrations"],
+        Develop: ["Full-stack development", "Web frontends", "Servers and databases", "Cross-platform desktop apps", "APIs and integrations"],
         Deploy: ["CI/CD pipelines", "Automated testing", "Release management", "Signed releases and auto-updates", "Cross-platform installers"],
       },
     },
@@ -54,7 +54,7 @@ export const home: Record<Locale, HomeCopy> = {
     },
     seeWork: "Zu den Projekten",
     sections: "Abschnitte",
-    project: { stack: "Stack", platforms: "Plattformen", parts: "Ausgewählte Apps" },
+    project: { stack: "Stack", platforms: "Plattformen", parts: "Ausgewählte Apps", previous: "Vorherige App", next: "Nächste App" },
     about: {
       heading: "Über\nQuantableX",
       body: [
@@ -64,7 +64,7 @@ export const home: Record<Locale, HomeCopy> = {
       toolsLabel: "Werkzeuge je Stufe",
       tools: {
         Design: ["UI/UX-Design", "Designsysteme", "Marken und Logos", "Web- und Desktop-Oberflächen", "Motion- und Interaction-Design"],
-        Develop: ["Full-Stack-Entwicklung", "Frontend-Entwicklung", "Backend-Entwicklung", "Desktop-Apps für alle Systeme", "APIs und Integration"],
+        Develop: ["Full-Stack-Entwicklung", "Web-Frontends", "Server und Datenbanken", "Desktop-Apps für alle Systeme", "APIs und Integration"],
         Deploy: ["CI/CD-Pipelines", "Automatische Tests", "Release-Management", "Signierte Releases und Auto-Updates", "Setups für alle Systeme"],
       },
     },
