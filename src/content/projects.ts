@@ -26,7 +26,7 @@ export const projects: Project[] = [
     wordmark: { src: "/brand/wordmarks/QuantSuite.png", width: 1280, height: 173 },
     image: {
       // The README hero image, extended with its own dark background so the
-      // parallelogram cut never touches the content.
+      // soft edge (.blend) only fades that margin, never the content.
       src: "/images/quantsuite-hero-wide.png",
       width: 2722,
       height: 1646,

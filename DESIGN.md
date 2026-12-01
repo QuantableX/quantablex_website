@@ -169,7 +169,7 @@ A strict greyscale ladder from deep black to paper white, with no hue at all.
 ### Neutral
 - **Ground** (ground): the default sheet and page background. On slab it is the ink colour.
 - **Raised Ground** (raised): the about sheet. This one step up separates the person from the work.
-- **Sunken Ground** (sunken): the fill behind project screenshots while they load.
+- **Sunken Ground** (sunken): reserved. It was the fill behind the framed project screenshots; since they fade into the page (`.blend`), no surface uses it.
 - **Turn Gap** (turn-gap): a deeper black that shows through the incoming sheet's diagonal edge during a turn.
 - **Hairline** (line) and **Strong Hairline** (line-strong): row dividers, list rules and the borders of `dl` rows. line-strong also colours the hatch on the footer and 404 page, the 404 numeral, and the stage line while the slab covers it.
 - **Button Fill** (button-fill) and its hover (button-fill-hover): the secondary slab button.
@@ -231,7 +231,8 @@ The system is flat, with no drop shadows. Depth comes from three things only: to
 
 Corners are square, with no radius anywhere. The form language is the banner's parallelogram:
 - **Skewed slabs** at -20deg: the stage-wall slab, the contact-row slab, pager ticks and about-sheet stage chips.
-- **Clip-path parallelograms** (`.slant`): buttons have a 12px slant. Project screenshots are cut straight into a parallelogram with a slant of clamp(1.25rem, 4vw, 3.5rem). The screenshot asset itself carries the margin: the image is placed on a larger canvas in its own dark background tone, with its edges feathered into it (`quantsuite-hero-wide.png`). The margin is kept as small as the cut allows, 6% at the sides and 5% at the top and bottom, so the product reads as large as possible. The cut only trims background, and the whole product stays visible, with no frame or mat. New screenshots get the same treatment. On desktop the image is capped at min(54vh, 100dvh − 22.5rem), and the project grid splits 5/7, widening to 5/8 from 87.5rem.
+- **Clip-path parallelograms**: buttons have a 12px slant (`.slab-button`).
+- **Soft-edged screenshots** (`.blend`): project screenshots have no frame. A mask fades their dark background into the page on all four sides: in the dark theme over 6% of the width at the sides and 7% of the height at the top and bottom; in the light theme over 4% and 5% with an eased curve, so the dark image reads as a soft plate instead of a grey smudge. The screenshot asset itself carries the margin: the image is placed on a larger canvas in its own dark background tone, with its edges feathered into it (`quantsuite-hero-wide.png`). The fade only touches that margin (the product starts about 7% in from the sides and 8% from the top and bottom), so the whole product stays visible, with no frame or mat. New screenshots get the same treatment. On desktop the image is capped at min(54vh, 100dvh − 22.5rem), and the project grid splits 5/7, widening to 5/8 from 87.5rem.
 - **Banner-edge decor** at -30deg: outlined parallelogram frames (1.5px stroke in mark at 60 to 80%) and a filled slab that bleeds off the sheet edge, as in the banner.
 - **Hatch strips** (`.hatch`): a repeating -55deg gradient with 3px stroke and 10px gap. They follow currentColor and sit at sheet edges, in mark at 50 to 80%.
 - **Page turn edge**: the incoming sheet's top edge starts 22vh lower on the left than on the right, then straightens.
