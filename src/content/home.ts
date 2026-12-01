@@ -29,7 +29,7 @@ export const home: Record<Locale, HomeCopy> = {
     about: {
       heading: "About\nQuantableX",
       body: [
-        `QuantableX is the label of ${site.owner.name}, your developer based in Germany.`,
+        `QuantableX is the label of ${site.owner.name}, designer and developer based in Germany.`,
         "Every product here goes through all three stages: the interface and its wordmarks are designed, the code is written, and the release is built, signed and shipped.",
       ],
       toolsLabel: "Tools by stage",
@@ -58,7 +58,7 @@ export const home: Record<Locale, HomeCopy> = {
     about: {
       heading: "Über\nQuantableX",
       body: [
-        `QuantableX ist das Label von ${site.owner.name}, Ihr Entwickler aus Deutschland.`,
+        `QuantableX ist das Label von ${site.owner.name}, Designer und Entwickler aus Deutschland.`,
         "Jedes Produkt durchläuft alle drei Stufen: Oberfläche und Wortmarken werden gestaltet, der Code geschrieben und das Release gebaut, signiert und ausgeliefert.",
       ],
       toolsLabel: "Werkzeuge je Stufe",
