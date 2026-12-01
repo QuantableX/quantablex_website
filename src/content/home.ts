@@ -27,14 +27,14 @@ export const home: Record<Locale, HomeCopy> = {
     sections: "Sections",
     project: { stack: "Stack", platforms: "Platforms", parts: "Selected apps" },
     about: {
-      heading: "About QuantableX",
+      heading: "About\nQuantableX",
       body: [
         `QuantableX is the label of ${site.owner.name}, your developer based in Germany.`,
         "Every product here goes through all three stages: the interface and its wordmarks are designed, the code is written, and the release is built, signed and shipped.",
       ],
       toolsLabel: "Tools by stage",
       tools: {
-        Design: ["UI/UX design", "Design systems", "Branding and logos", "Web and desktop interfaces", "Motion and interaction design"],
+        Design: ["UI/UX design", "Design systems", "Branding and logos", "Interfaces for web and desktop", "Motion and interaction design"],
         Develop: ["Full-stack development", "Frontend development", "Backend development", "Cross-platform desktop apps", "APIs and integrations"],
         Deploy: ["CI/CD pipelines", "Automated testing", "Release management", "Signed releases and auto-updates", "Cross-platform installers"],
       },
@@ -49,27 +49,27 @@ export const home: Record<Locale, HomeCopy> = {
     intro: "QuantableX baut Software vom ersten Entwurf bis zum signierten Release.",
     stageLines: {
       Design: "UI/UX-Design, Branding und Designsysteme",
-      Develop: "Full-Stack-Entwicklung, vom Frontend bis zum Backend",
-      Deploy: "CI/CD, automatisierte Tests und signierte Releases",
+      Develop: "Full-Stack-Entwicklung, vom Frontend zum Backend",
+      Deploy: "CI/CD, automatische Tests und signierte Releases",
     },
     seeWork: "Zu den Projekten",
     sections: "Abschnitte",
     project: { stack: "Stack", platforms: "Plattformen", parts: "Ausgewählte Apps" },
     about: {
-      heading: "Über QuantableX",
+      heading: "Über\nQuantableX",
       body: [
         `QuantableX ist das Label von ${site.owner.name}, Ihr Entwickler aus Deutschland.`,
         "Jedes Produkt durchläuft alle drei Stufen: Oberfläche und Wortmarken werden gestaltet, der Code geschrieben und das Release gebaut, signiert und ausgeliefert.",
       ],
       toolsLabel: "Werkzeuge je Stufe",
       tools: {
-        Design: ["UI/UX-Design", "Designsysteme", "Branding und Logos", "Web- und Desktop-Oberflächen", "Motion- und Interaction-Design"],
-        Develop: ["Full-Stack-Entwicklung", "Frontend-Entwicklung", "Backend-Entwicklung", "Plattformübergreifende Desktop-Apps", "APIs und Integrationen"],
-        Deploy: ["CI/CD-Pipelines", "Automatisierte Tests", "Release-Management", "Signierte Releases und Auto-Updates", "Plattformübergreifende Installer"],
+        Design: ["UI/UX-Design", "Designsysteme", "Marken und Logos", "Web- und Desktop-Oberflächen", "Motion- und Interaction-Design"],
+        Develop: ["Full-Stack-Entwicklung", "Frontend-Entwicklung", "Backend-Entwicklung", "Desktop-Apps für alle Systeme", "APIs und Integration"],
+        Deploy: ["CI/CD-Pipelines", "Automatische Tests", "Release-Management", "Signierte Releases und Auto-Updates", "Setups für alle Systeme"],
       },
     },
     contact: {
-      body: "Entdecken Sie QuantableX auf den sozialen Medien.",
+      body: "Entdecken Sie QuantableX auf Social Media.",
       github: "github.com/QuantableX",
       linkedin: site.owner.name,
     },

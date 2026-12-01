@@ -12,7 +12,7 @@ export function AboutSheet({ locale }: { locale: Locale }) {
       <div className="sheet-inner">
         <div className="mx-auto grid w-full max-w-[90rem] gap-x-14 gap-y-14 px-4 pb-20 pt-28 sm:px-8 lg:h-full lg:grid-cols-12 lg:items-center lg:px-14 lg:py-20">
           <div className="reveal lg:col-span-5">
-            <h2 id="about-title" className="text-[clamp(2.5rem,1.4rem+4vw,5.5rem)] font-medium leading-[1] tracking-tight text-ink">
+            <h2 id="about-title" className="whitespace-pre-line text-[clamp(2.5rem,1.4rem+4vw,5.5rem)] font-medium leading-[1] tracking-tight text-ink">
               <SameSize locale={locale} render={(l) => home[l].about.heading} />
             </h2>
             <SameSize
