@@ -18,7 +18,7 @@ export function ContactSheet({ locale }: { locale: Locale }) {
     <section id="contact" data-tone="ground" aria-labelledby="contact-title" className="sheet">
       <div className="sheet-inner flex flex-col">
         <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-center px-4 pb-16 pt-28 sm:px-8 lg:px-14">
-          <h2 id="contact-title" className="reveal max-w-[28ch] text-[clamp(1.625rem,1rem+2vw,2.75rem)] font-normal leading-tight text-ink">
+          <h2 id="contact-title" className="reveal text-balance text-[clamp(1.625rem,1rem+2vw,2.75rem)] font-normal leading-tight text-ink">
             {t.body}
           </h2>
           <ul className="reveal mt-10 border-t border-line-strong lg:mt-[clamp(2rem,6vh,4rem)]">

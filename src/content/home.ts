@@ -40,7 +40,7 @@ export const home: Record<Locale, HomeCopy> = {
       },
     },
     contact: {
-      body: "Find QuantableX on social media.",
+      body: "Explore QuantableX on social media.",
       github: "github.com/QuantableX",
       linkedin: site.owner.name,
     },
@@ -69,7 +69,7 @@ export const home: Record<Locale, HomeCopy> = {
       },
     },
     contact: {
-      body: "QuantableX in den sozialen Medien.",
+      body: "Entdecke QuantableX auf den sozialen Medien.",
       github: "github.com/QuantableX",
       linkedin: site.owner.name,
     },
