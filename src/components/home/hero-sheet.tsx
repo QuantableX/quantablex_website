@@ -54,7 +54,7 @@ export function HeroSheet({ locale, firstProjectId }: { locale: Locale; firstPro
           <span aria-hidden="true" className="scroll-cue-track relative block h-11 w-[3px] overflow-hidden bg-line">
             <span className="scroll-cue-bar absolute inset-x-0 top-0 block h-4 bg-mark" />
           </span>
-          <SameSize locale={locale} render={(l) => home[l].seeWork} />
+          {home[locale].seeWork}
           <ArrowRight className="size-4 rotate-90 transition-transform group-hover:translate-y-0.5" />
         </a>
 

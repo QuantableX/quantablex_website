@@ -24,18 +24,28 @@ export function SiteHeader({ locale, workId }: { locale: Locale; workId: string 
           <Wordmark src={brandMark} name={site.name} className="h-8" />
         </a>
         <nav aria-label={site.name} className="flex items-center gap-1 sm:gap-6">
-          <ul className="hidden items-center gap-6 sm:flex">
-            {links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="inline-flex min-h-11 items-center text-sm font-normal uppercase tracking-label text-muted transition-colors hover:text-ink"
-                >
-                  <SameSize locale={locale} render={(l) => ui[l].nav[link.key]} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          {/* The list is as wide as its longer language and spreads its items
+              evenly, so the gaps look natural in both languages and the menu
+              keeps its edges on a live language switch. */}
+          <SameSize
+            block
+            locale={locale}
+            className="hidden sm:grid"
+            render={(l) => (
+              <ul className="flex items-center justify-between gap-6">
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      className="inline-flex min-h-11 items-center text-sm font-normal uppercase tracking-label text-muted transition-colors hover:text-ink"
+                    >
+                      {ui[l].nav[link.key]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          />
           <LanguageSwitch locale={locale} route="home" className="pl-3 text-ink sm:pl-0" />
           <ThemeSwitch locale={locale} className="-mr-2.5" />
         </nav>
