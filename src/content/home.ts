@@ -27,7 +27,7 @@ export const home: Record<Locale, HomeCopy> = {
     sections: "Sections",
     project: { stack: "Stack", platforms: "Platforms", parts: "Selected apps" },
     about: {
-      heading: "Behind QuantableX",
+      heading: "About QuantableX",
       body: [
         `QuantableX is the label of ${site.owner.name}, your developer based in Germany.`,
         "Every product here goes through all three stages: the interface and its wordmarks are designed, the code is written, and the release is built, signed and shipped.",
