@@ -1,0 +1,170 @@
+"use client";
+
+import Image from "next/image";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { home } from "@/content/home";
+import type { Project } from "@/content/projects";
+import type { Locale } from "@/lib/i18n";
+import { ChevronLeft, ChevronRight } from "@/components/icons";
+import { SameSize } from "@/components/same-size";
+import { Wordmark } from "@/components/wordmark";
+
+type Part = NonNullable<Project["parts"]>[number];
+
+/** Distance (px) a horizontal swipe must travel before it changes the slide. */
+const SWIPE = 48;
+
+/**
+ * The parts of a project as a slideshow: one screenshot per part, stacked in
+ * one grid cell and cross-faded, so the frame never changes size. The parts
+ * list below is the tab list that picks the slide; arrows step through it and
+ * a swipe on the image does the same on touch screens. The ARIA follows the
+ * tabbed carousel pattern; nothing rotates on its own.
+ */
+export function AppSlideshow({ project, locale }: { project: Project; locale: Locale }) {
+  const t = home[locale].project;
+  const parts = (project.parts ?? []).filter((part): part is Part & { image: NonNullable<Part["image"]> } => !!part.image);
+  const count = parts.length;
+  const [index, setIndex] = useState(() => Math.max(0, parts.findIndex((part) => part.name === project.firstPart)));
+  const id = useId();
+  const panelId = `${id}-panel`;
+  const tabId = (i: number) => `${id}-tab-${i}`;
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+
+  const show = (next: number, focus = false) => {
+    const target = (next + count) % count;
+    setIndex(target);
+    if (focus) tabs.current[target]?.focus();
+  };
+
+  // Arrows move along the list (reading order), Home and End jump to its ends.
+  // The sheet controller pages on Home/End, so those keys stop here.
+  const onTabKey = (event: KeyboardEvent<HTMLUListElement>) => {
+    const step: Record<string, number | "first" | "last"> = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" };
+    const move = step[event.key];
+    if (move === undefined) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (move === "first") show(0, true);
+    else if (move === "last") show(count - 1, true);
+    else show(index + move, true);
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse") return;
+    swipe.current = { x: event.clientX, y: event.clientY };
+  };
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) >= SWIPE && Math.abs(dx) > Math.abs(dy) * 1.5) show(index + (dx < 0 ? 1 : -1));
+  };
+
+  if (!count) return null;
+  const current = parts[index];
+
+  return (
+    <section aria-roledescription="carousel" aria-label={`${project.name}: ${t.parts}`}>
+      <figure className="project-frame relative">
+        {/* The screenshots have no frame: their dark background fades into
+            the page on every side (.blend). Each image carries extra dark
+            margin of its own, so only that margin fades, never the content. */}
+        <div
+          id={panelId}
+          role="tabpanel"
+          aria-roledescription="slide"
+          aria-labelledby={tabId(index)}
+          className="blend grid touch-pan-y lg:mx-auto lg:w-fit lg:max-w-full"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => {
+            swipe.current = null;
+          }}
+        >
+          {parts.map((part, i) => (
+            <Image
+              key={part.name}
+              src={part.image.src}
+              alt={part.image.alt[locale]}
+              aria-hidden={i === index ? undefined : true}
+              width={part.image.width}
+              height={part.image.height}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              draggable={false}
+              className={`slide block h-auto w-full [grid-area:1/1] lg:max-h-[min(54vh,calc(100dvh-22.5rem))] lg:w-auto lg:max-w-full ${
+                i === index ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            />
+          ))}
+        </div>
+      </figure>
+
+      <div className="mt-8 lg:mt-[clamp(1.25rem,3.5vh,2.25rem)]">
+        <div className="flex items-center justify-between gap-4">
+          <h3 id={`${id}-label`} className="text-xs uppercase tracking-label text-dim">
+            {t.parts}
+          </h3>
+          <div className="-my-3 -mr-3 flex items-center">
+            <button type="button" aria-controls={panelId} aria-label={t.previous} onClick={() => show(index - 1)} className="slide-arrow">
+              <ChevronLeft className="size-5" />
+            </button>
+            <span aria-hidden="true" className="w-[3.75rem] text-center text-xs tabular-nums tracking-label text-dim">
+              {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+            </span>
+            <button type="button" aria-controls={panelId} aria-label={t.next} onClick={() => show(index + 1)} className="slide-arrow">
+              <ChevronRight className="size-5" />
+            </button>
+          </div>
+        </div>
+        {/* Screen readers hear which app the arrows or a swipe brought up. */}
+        <span className="sr-only" aria-live="polite">
+          {current.name}
+        </span>
+        <ul
+          role="tablist"
+          aria-labelledby={`${id}-label`}
+          onKeyDown={onTabKey}
+          className="mt-3 grid border-t border-line sm:grid-cols-2 sm:gap-x-10"
+        >
+          {parts.map((part, i) => {
+            const active = i === index;
+            return (
+              <li key={part.name} role="presentation">
+                <button
+                  ref={(el) => {
+                    tabs.current[i] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={tabId(i)}
+                  aria-selected={active}
+                  aria-controls={panelId}
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => show(i)}
+                  className={`slide-tab group flex w-full items-center justify-between gap-6 border-b py-3.5 text-left lg:py-[clamp(0.625rem,1.6vh,1rem)] ${
+                    active ? "border-ink" : "border-line"
+                  }`}
+                >
+                  <Wordmark
+                    src={part.wordmark}
+                    name={part.name}
+                    className={`h-[1.125rem] transition-opacity duration-300 ${active ? "opacity-100" : "opacity-60 group-hover:opacity-100"}`}
+                  />
+                  <SameSize
+                    locale={locale}
+                    className={`text-right text-sm transition-colors duration-300 ${active ? "text-mark" : "text-dim group-hover:text-mark"}`}
+                    render={(l) => part.label[l]}
+                  />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}

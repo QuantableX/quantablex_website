@@ -505,6 +505,36 @@ html[data-theme="light"] {
 
   /* ------------------------------ Controls ------------------------------ */
 
+  /* Project slideshow (AppSlideshow): the slides lie in one grid cell and
+     cross-fade. A fade is also the reduced-motion form, so both paths share it. */
+  .slide {
+    transition: opacity 450ms ease;
+  }
+
+  /* Step arrows beside the parts heading: 44px icon buttons like the theme switch. */
+  .slide-arrow {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted);
+    transition: color 200ms ease;
+  }
+
+  .slide-arrow:hover {
+    color: var(--color-ink);
+  }
+
+  /* The selected part's row: its hairline turns ink, like an underline. */
+  .slide-tab {
+    transition: border-color 300ms ease;
+  }
+
+  .slide-tab:focus-visible {
+    outline-offset: 2px;
+  }
+
   /* Parallelogram buttons, cut like the banner's slabs. */
   .slab-button {
     --slant: 12px;
