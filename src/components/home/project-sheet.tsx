@@ -4,6 +4,7 @@ import type { Project } from "@/content/projects";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { ArrowUpRight, Download } from "@/components/icons";
+import { AppSlideshow } from "@/components/home/app-slideshow";
 import { SameSize } from "@/components/same-size";
 import { Wordmark } from "@/components/wordmark";
 
@@ -62,45 +63,51 @@ export function ProjectSheet({ project, locale }: { project: Project; locale: Lo
           </div>
 
           <div className="reveal">
-            {project.image ? (
-              <figure className="project-frame relative">
-                {/* The screenshot has no frame: its dark background fades into
-                    the page on every side (.blend). The image carries extra
-                    dark margin of its own (see projects.ts), so only that
-                    margin fades, never the content. */}
-                <div className="blend lg:mx-auto lg:w-fit lg:max-w-full">
-                  <Image
-                    src={project.image.src}
-                    alt={project.image.alt[locale]}
-                    width={project.image.width}
-                    height={project.image.height}
-                    sizes="(min-width: 1024px) 58vw, 100vw"
-                    className="block h-auto w-full lg:max-h-[min(54vh,calc(100dvh-22.5rem))] lg:w-auto lg:max-w-full"
-                  />
-                </div>
-              </figure>
-            ) : null}
-
-            {project.parts?.length ? (
-              <div className="mt-8 lg:mt-[clamp(1.25rem,3.5vh,2.25rem)]">
-                <h3 className="text-xs uppercase tracking-label text-dim">{t.parts}</h3>
-                <ul className="mt-3 grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
-                  {project.parts.map((part) => (
-                    <li
-                      key={part.name}
-                      className="group flex items-center justify-between gap-6 border-b border-line py-3.5 lg:py-[clamp(0.625rem,1.6vh,1rem)]"
-                    >
-                      <Wordmark
-                        src={part.wordmark}
-                        name={part.name}
-                        className="h-[1.125rem] opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+            {project.parts?.some((part) => part.image) ? (
+              <AppSlideshow project={project} locale={locale} />
+            ) : (
+              <>
+                {project.image ? (
+                  <figure className="project-frame relative">
+                    {/* The screenshot has no frame: its dark background fades into
+                        the page on every side (.blend). The image carries extra
+                        dark margin of its own (see projects.ts), so only that
+                        margin fades, never the content. */}
+                    <div className="blend lg:mx-auto lg:w-fit lg:max-w-full">
+                      <Image
+                        src={project.image.src}
+                        alt={project.image.alt[locale]}
+                        width={project.image.width}
+                        height={project.image.height}
+                        sizes="(min-width: 1024px) 58vw, 100vw"
+                        className="block h-auto w-full lg:max-h-[min(54vh,calc(100dvh-22.5rem))] lg:w-auto lg:max-w-full"
                       />
-                      <SameSize locale={locale} className="text-right text-sm text-dim" render={(l) => part.label[l]} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+                    </div>
+                  </figure>
+                ) : null}
+
+                {project.parts?.length ? (
+                  <div className="mt-8 lg:mt-[clamp(1.25rem,3.5vh,2.25rem)]">
+                    <h3 className="text-xs uppercase tracking-label text-dim">{t.parts}</h3>
+                    <ul className="mt-3 grid border-t border-line sm:grid-cols-2 sm:gap-x-10">
+                      {project.parts.map((part) => (
+                        <li
+                          key={part.name}
+                          className="group flex items-center justify-between gap-6 border-b border-line py-3.5 lg:py-[clamp(0.625rem,1.6vh,1rem)]"
+                        >
+                          <Wordmark
+                            src={part.wordmark}
+                            name={part.name}
+                            className="h-[1.125rem] opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                          />
+                          <SameSize locale={locale} className="text-right text-sm text-dim" render={(l) => part.label[l]} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </>
+            )}
           </div>
         </div>
         <span aria-hidden="true" className="sheet-shade" />
