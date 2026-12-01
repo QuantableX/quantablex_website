@@ -50,7 +50,7 @@ export const projects: Project[] = [
       {
         name: "QuantZen",
         wordmark: "/brand/wordmarks/QuantZen.png",
-        label: { en: "Notes, flow and finance", de: "Notizen, Flow und Finanzen" },
+        label: { en: "Notes, flows and finances", de: "Notizen, Flow und Finanzen" },
       },
       {
         name: "QuantView",
@@ -60,12 +60,12 @@ export const projects: Project[] = [
       {
         name: "QuantAgent",
         wordmark: "/brand/wordmarks/QuantAgent.png",
-        label: { en: "Pilot, MCP and AI-Memory", de: "Pilot, MCP und KI-Gedächtnis" },
+        label: { en: "Pilot, MCP and AI-Memory", de: "Pilot, MCP & KI-Gedächtnis" },
       },
       {
         name: "QuantSpace",
         wordmark: "/brand/wordmarks/QuantSpace.png",
-        label: { en: "Code, canvas and console", de: "Code, Canvas und Konsole" },
+        label: { en: "Code, canvas and consoles", de: "Code, Canvas und Konsole" },
       },
     ],
     links: [
