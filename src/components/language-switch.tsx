@@ -41,9 +41,10 @@ export function LanguageSwitch({
     >
       <span className="sr-only">{`${t.label}: ${t.switchTo}`}</span>
       <span aria-hidden="true">
-        <span className={locale === "en" ? undefined : "opacity-55 transition-opacity group-hover:opacity-100"}>EN</span>
+        {/* 70% keeps the other language at 4.5:1 or more in both themes. */}
+        <span className={locale === "en" ? undefined : "opacity-70 transition-opacity group-hover:opacity-100"}>EN</span>
         <span className="px-1.5 opacity-35">/</span>
-        <span className={locale === "de" ? undefined : "opacity-55 transition-opacity group-hover:opacity-100"}>DE</span>
+        <span className={locale === "de" ? undefined : "opacity-70 transition-opacity group-hover:opacity-100"}>DE</span>
       </span>
     </a>
   );

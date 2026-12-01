@@ -257,7 +257,7 @@ A scroll-driven page turn using `animation-timeline: view()`, active only on des
 These are huge display-capital links in ink on the ground sheet, separated by line-strong hairlines. On hover and focus, a slab skewed -20deg sweeps in from the left (500ms, ease-out-expo), and the text turns ground. The detail line and the arrow go from muted to on-slab-muted.
 
 ### Navigation
-- **Header:** fixed and solid in the current sheet's tone (300ms colour transition). Labels are uppercase and tracked, in muted, going to ink on hover, with 44px tap targets. The language switch lights the current language and shows the other at 55% opacity. The theme switch is a 44px icon button (sun in dark mode, moon in light mode), labelled with the action.
+- **Header:** fixed and solid in the current sheet's tone (300ms colour transition). Labels are uppercase and tracked, in muted, going to ink on hover, with 44px tap targets. The language switch lights the current language and shows the other at 70% opacity, which keeps 4.5:1 in both themes. The theme switch is a 44px icon button (sun in dark mode, moon in light mode), labelled with the action.
 - **Sheet pager:** one slanted tick per sheet (8px high, -20deg). Rest ticks are 16px wide in mark at 45%. The current tick is 32px wide in solid ink. On hover or focus the sheet name slides out as a slab flag: a parallelogram with a 10px slant, label-small in ground, traced by a ground-coloured drop-shadow so it reads even over a slab. The pager uses plain anchors, so it works without script.
 - **Scroll cue:** a 3px track with a mark bar that falls through it on a loop (2.2s), plus an uppercase label and a down arrow.
 

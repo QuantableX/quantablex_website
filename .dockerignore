@@ -1,0 +1,12 @@
+.git
+.github
+.next
+.qs-worktrees
+.impeccable
+node_modules
+out
+docs
+*.log
+.env
+.env.*
+PRODUCT.md
