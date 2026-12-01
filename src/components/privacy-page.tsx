@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { privacy } from "@/content/privacy";
 import { site } from "@/content/site";
 import { ui } from "@/content/ui";
-import { path, type Locale } from "@/lib/i18n";
+import { path } from "@/lib/i18n";
+import { useLocale } from "@/lib/use-locale";
 import { ArrowRight } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -38,7 +41,8 @@ function rich(text: string): ReactNode[] {
   });
 }
 
-export function PrivacyPage({ locale }: { locale: Locale }) {
+export function PrivacyPage() {
+  const locale = useLocale();
   const policy = privacy[locale];
   const t = ui[locale];
   return (
@@ -59,12 +63,12 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
           </div>
           <div>
             <p className="text-lg leading-relaxed text-ink">{policy.intro}</p>
-            {policy.sections.map((section) => (
-              <section key={section.heading} className="mt-12 border-t border-line pt-8">
+            {policy.sections.map((section, i) => (
+              <section key={i} className="mt-12 border-t border-line pt-8">
                 <h2 className="text-xl font-normal text-ink">{section.heading}</h2>
                 <div className="mt-4 space-y-4 leading-relaxed text-mark">
-                  {section.body.map((paragraph) => (
-                    <p key={paragraph}>{rich(paragraph)}</p>
+                  {section.body.map((paragraph, j) => (
+                    <p key={j}>{rich(paragraph)}</p>
                   ))}
                 </div>
               </section>

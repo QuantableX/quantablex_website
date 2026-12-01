@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
-import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { lexend } from "@/lib/fonts";
+import { LocaleSync, SkipLink } from "@/components/locale-sync";
 import { themeScript } from "@/lib/theme";
 
 /**
  * The <html> document both root layouts share. EN and DE are separate root
  * layouts so that each page carries the right `lang` in its static HTML.
+ * After a live language switch, LocaleSync updates lang, title and description.
  */
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
@@ -19,12 +20,8 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh bg-ground text-mark">
-        <a
-          href="#main"
-          className="fixed left-4 top-4 z-50 -translate-y-24 bg-slab px-4 py-3 text-sm font-normal text-ground transition-transform focus-visible:translate-y-0"
-        >
-          {ui[locale].skip}
-        </a>
+        <SkipLink />
+        <LocaleSync />
         {children}
       </body>
     </html>

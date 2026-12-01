@@ -4,5 +4,5 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata("de", "home");
 
 export default function Page() {
-  return <HomePage locale="de" />;
+  return <HomePage />;
 }

@@ -42,7 +42,7 @@ export function ContactSheet({ locale }: { locale: Locale }) {
 
         <footer className="border-t border-line">
           <div className="mx-auto flex max-w-[90rem] flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-14">
-            <p>
+            <p suppressHydrationWarning>
               © {new Date().getFullYear()} {site.name}. {f.footer.rights}
             </p>
             <div className="flex items-center gap-8">

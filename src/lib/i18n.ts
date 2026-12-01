@@ -15,6 +15,20 @@ export function path(route: RouteKey, locale: Locale): string {
   return routes[route][locale];
 }
 
+/** The language of a URL path: everything under /de/ is German. */
+export function localeOf(pathname: string): Locale {
+  return /^\/de(\/|$)/.test(pathname) ? "de" : "en";
+}
+
+/** The page a URL path shows, in either language (trailing slash optional). */
+export function routeOf(pathname: string): RouteKey | undefined {
+  const bare = (p: string) => p.replace(/\/+$/, "") || "/";
+  const target = bare(pathname);
+  return (Object.keys(routes) as RouteKey[]).find((route) =>
+    locales.some((locale) => bare(routes[route][locale]) === target),
+  );
+}
+
 /** hreflang alternates for a page, for the Metadata API. */
 export function alternates(route: RouteKey, locale: Locale) {
   return {
