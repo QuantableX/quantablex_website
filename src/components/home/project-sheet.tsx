@@ -61,10 +61,11 @@ export function ProjectSheet({ project, locale }: { project: Project; locale: Lo
           <div className="reveal">
             {project.image ? (
               <figure className="project-frame relative">
-                {/* The screenshot is cut into the banner's parallelogram. Its
-                    image carries extra dark margin of its own (see projects.ts),
-                    so the cut only trims background, never the content. */}
-                <div className="slant overflow-hidden bg-sunken [--slant:clamp(1.25rem,4vw,3.5rem)] lg:mx-auto lg:w-fit lg:max-w-full">
+                {/* The screenshot has no frame: its dark background fades into
+                    the page on every side (.blend). The image carries extra
+                    dark margin of its own (see projects.ts), so only that
+                    margin fades, never the content. */}
+                <div className="blend lg:mx-auto lg:w-fit lg:max-w-full">
                   <Image
                     src={project.image.src}
                     alt={project.image.alt[locale]}

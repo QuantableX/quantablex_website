@@ -120,9 +120,79 @@ html[data-theme="light"] {
     );
   }
 
-  /* Parallelogram cut, the banner's frame shape. */
-  .slant {
-    clip-path: polygon(var(--slant, 14px) 0, 100% 0, calc(100% - var(--slant, 14px)) 100%, 0 100%);
+  /* Soft edge for the project screenshot: its dark background fades into
+     the page on all four sides. The fades stay inside the image's own dark
+     margin, so the content itself is never faded. */
+  .blend {
+    --fade-x: 6%;
+    --fade-y: 7%;
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent,
+        rgb(0 0 0 / 0.55) calc(var(--fade-x) * 0.45),
+        #000 var(--fade-x),
+        #000 calc(100% - var(--fade-x)),
+        rgb(0 0 0 / 0.55) calc(100% - var(--fade-x) * 0.45),
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        transparent,
+        rgb(0 0 0 / 0.55) calc(var(--fade-y) * 0.45),
+        #000 var(--fade-y),
+        #000 calc(100% - var(--fade-y)),
+        rgb(0 0 0 / 0.55) calc(100% - var(--fade-y) * 0.45),
+        transparent
+      );
+    mask-composite: intersect;
+  }
+
+  /* On the light page a long fade turns the dark screenshot into a grey
+     smudge. Light mode uses a shorter fade with an eased (smoothstep-like)
+     curve instead, so the edge reads as a soft plate. */
+  html[data-theme="light"] .blend {
+    --fade-x: 4%;
+    --fade-y: 5%;
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent,
+        rgb(0 0 0 / 0.04) calc(var(--fade-x) * 0.15),
+        rgb(0 0 0 / 0.16) calc(var(--fade-x) * 0.3),
+        rgb(0 0 0 / 0.36) calc(var(--fade-x) * 0.45),
+        rgb(0 0 0 / 0.6) calc(var(--fade-x) * 0.6),
+        rgb(0 0 0 / 0.82) calc(var(--fade-x) * 0.75),
+        rgb(0 0 0 / 0.96) calc(var(--fade-x) * 0.9),
+        #000 var(--fade-x),
+        #000 calc(100% - var(--fade-x)),
+        rgb(0 0 0 / 0.96) calc(100% - var(--fade-x) * 0.9),
+        rgb(0 0 0 / 0.82) calc(100% - var(--fade-x) * 0.75),
+        rgb(0 0 0 / 0.6) calc(100% - var(--fade-x) * 0.6),
+        rgb(0 0 0 / 0.36) calc(100% - var(--fade-x) * 0.45),
+        rgb(0 0 0 / 0.16) calc(100% - var(--fade-x) * 0.3),
+        rgb(0 0 0 / 0.04) calc(100% - var(--fade-x) * 0.15),
+        transparent
+      ),
+      linear-gradient(
+        to bottom,
+        transparent,
+        rgb(0 0 0 / 0.04) calc(var(--fade-y) * 0.15),
+        rgb(0 0 0 / 0.16) calc(var(--fade-y) * 0.3),
+        rgb(0 0 0 / 0.36) calc(var(--fade-y) * 0.45),
+        rgb(0 0 0 / 0.6) calc(var(--fade-y) * 0.6),
+        rgb(0 0 0 / 0.82) calc(var(--fade-y) * 0.75),
+        rgb(0 0 0 / 0.96) calc(var(--fade-y) * 0.9),
+        #000 var(--fade-y),
+        #000 calc(100% - var(--fade-y)),
+        rgb(0 0 0 / 0.96) calc(100% - var(--fade-y) * 0.9),
+        rgb(0 0 0 / 0.82) calc(100% - var(--fade-y) * 0.75),
+        rgb(0 0 0 / 0.6) calc(100% - var(--fade-y) * 0.6),
+        rgb(0 0 0 / 0.36) calc(100% - var(--fade-y) * 0.45),
+        rgb(0 0 0 / 0.16) calc(100% - var(--fade-y) * 0.3),
+        rgb(0 0 0 / 0.04) calc(100% - var(--fade-y) * 0.15),
+        transparent
+      );
   }
 }
 
