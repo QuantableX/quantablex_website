@@ -59,7 +59,7 @@ export const home: Record<Locale, HomeCopy> = {
       heading: "Über QuantableX",
       body: [
         `QuantableX ist das Label von ${site.owner.name}, Ihr Entwickler aus Deutschland.`,
-        "Jedes Produkt hier durchläuft alle drei Stufen: Oberfläche und Wortmarken werden gestaltet, der Code wird geschrieben, und das Release wird gebaut, signiert und ausgeliefert.",
+        "Jedes Produkt durchläuft alle drei Stufen: Oberfläche und Wortmarken werden gestaltet, der Code geschrieben und das Release gebaut, signiert und ausgeliefert.",
       ],
       toolsLabel: "Werkzeuge je Stufe",
       tools: {
