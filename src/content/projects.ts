@@ -10,6 +10,7 @@ export type Project = {
   /** Light monochrome wordmark PNG (tight crop), sized by height only. */
   wordmark: { src: string; width: number; height: number };
   image?: { src: string; width: number; height: number; alt: Record<Locale, string> };
+  /** Short tagline; a line break ("\n") starts a new line. */
   summary: Record<Locale, string>;
   description: Record<Locale, string>;
   stack: string[];
@@ -36,8 +37,8 @@ export const projects: Project[] = [
       },
     },
     summary: {
-      en: "One desktop application for the Quant apps: one install, one tray icon and one update channel.",
-      de: "Eine Desktop-Anwendung für die Quant-Apps: eine Installation, ein Tray-Icon und ein Update-Kanal.",
+      en: "One desktop application\nAll of the tools you need",
+      de: "Eine Desktop-Applikation\nAlle Tools, die Sie brauchen",
     },
     description: {
       en: "Notes, markets, AI agents and code in one window, with signed updates, on Windows, macOS and Linux.",
