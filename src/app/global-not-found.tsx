@@ -50,6 +50,14 @@ export default function GlobalNotFound() {
                     {t.home}
                     <ArrowRight className="size-4" />
                   </a>
+                  <p>
+                    <a
+                      href={path("privacy", locale)}
+                      className="inline-flex min-h-11 items-center text-sm text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+                    >
+                      {ui[locale].footer.privacy}
+                    </a>
+                  </p>
                 </section>
               );
             })}
