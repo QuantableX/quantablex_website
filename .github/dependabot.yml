@@ -9,12 +9,25 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Major jumps that do not work yet or do not fit the runtime (Node 24 LTS).
+      # Remove an entry once its blocker is gone.
+      - dependency-name: typescript # typescript-eslint does not support TS 7 yet
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint # eslint-config-next 16.4 plugins accept eslint <= 9
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node" # types follow the Node major in the Dockerfile
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
       day: monday
+    ignore:
+      # Stay on the Node LTS line; move to the next LTS on purpose.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
