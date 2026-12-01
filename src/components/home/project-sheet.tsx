@@ -4,6 +4,7 @@ import type { Project } from "@/content/projects";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { ArrowUpRight, Download } from "@/components/icons";
+import { SameSize } from "@/components/same-size";
 import { Wordmark } from "@/components/wordmark";
 
 /** One sheet per project: wordmark, claim, facts and links, then the work itself. */
@@ -19,9 +20,11 @@ export function ProjectSheet({ project, locale }: { project: Project; locale: Lo
               <Wordmark src={project.wordmark.src} name={project.name} className="h-[clamp(1.75rem,1rem+3.5vw,3.25rem)] lg:h-[clamp(2rem,5.5vh,3.25rem)]" />
             </h2>
             <p className="mt-8 whitespace-pre-line text-[clamp(1.375rem,0.9rem+1.5vw,2.125rem)] font-normal leading-[1.25] text-ink lg:mt-[clamp(1.25rem,3.5vh,2.5rem)] lg:text-[clamp(1.25rem,2.6vh+0.3vw,2.125rem)]">
-              {project.summary[locale]}
+              <SameSize locale={locale} render={(l) => project.summary[l]} />
             </p>
-            <p className="mt-5 max-w-[46ch] leading-relaxed text-muted">{project.description[locale]}</p>
+            <p className="mt-5 max-w-[46ch] leading-relaxed text-muted">
+              <SameSize locale={locale} render={(l) => project.description[l]} />
+            </p>
 
             <dl className="mt-8 border-t border-line lg:mt-[clamp(1.5rem,4vh,2.5rem)]">
               <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-b border-line py-3">
@@ -36,14 +39,14 @@ export function ProjectSheet({ project, locale }: { project: Project; locale: Lo
               ) : null}
             </dl>
 
-            <ul className="mt-8 flex flex-wrap gap-3 lg:mt-[clamp(1.5rem,4vh,2.5rem)]">
+            <ul className="mt-8 grid w-fit grid-cols-2 gap-3 lg:mt-[clamp(1.5rem,4vh,2.5rem)]">
               {project.links.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener"
-                    className={`slab-button ${link.primary ? "slab-button--primary" : ""}`}
+                    className={`slab-button w-full justify-center ${link.primary ? "slab-button--primary" : ""}`}
                   >
                     {link.label[locale]}
                     {link.href.includes("/releases") ? (
@@ -92,7 +95,7 @@ export function ProjectSheet({ project, locale }: { project: Project; locale: Lo
                         name={part.name}
                         className="h-[1.125rem] opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                       />
-                      <span className="text-right text-sm text-dim">{part.label[locale]}</span>
+                      <SameSize locale={locale} className="text-right text-sm text-dim" render={(l) => part.label[l]} />
                     </li>
                   ))}
                 </ul>

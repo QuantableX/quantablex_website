@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { home, stages } from "@/content/home";
 import type { Locale } from "@/lib/i18n";
+import { SameSize } from "@/components/same-size";
 
 /** Who is behind the label, and the tools per stage (echoes the hero wall). */
 export function AboutSheet({ locale }: { locale: Locale }) {
@@ -12,13 +13,20 @@ export function AboutSheet({ locale }: { locale: Locale }) {
         <div className="mx-auto grid w-full max-w-[90rem] gap-x-14 gap-y-14 px-4 pb-20 pt-28 sm:px-8 lg:h-full lg:grid-cols-12 lg:items-center lg:px-14 lg:py-20">
           <div className="reveal lg:col-span-5">
             <h2 id="about-title" className="text-[clamp(2.5rem,1.4rem+4vw,5.5rem)] font-medium leading-[1] tracking-tight text-ink">
-              {t.heading}
+              <SameSize locale={locale} render={(l) => home[l].about.heading} />
             </h2>
-            <div className="mt-8 max-w-[44ch] space-y-5 text-lg leading-relaxed text-mark">
-              {t.body.map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
-              ))}
-            </div>
+            <SameSize
+              block
+              locale={locale}
+              className="mt-8 max-w-[44ch] text-lg leading-relaxed text-mark"
+              render={(l) => (
+                <div className="space-y-5">
+                  {home[l].about.body.map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
+                </div>
+              )}
+            />
           </div>
 
           <div className="reveal lg:col-span-7">
@@ -35,9 +43,9 @@ export function AboutSheet({ locale }: { locale: Locale }) {
                     {stage}
                   </h4>
                   <ul className="mt-2 sm:mt-0 sm:grid sm:grid-rows-subgrid sm:[grid-row:span_var(--items)]">
-                    {t.tools[stage].map((tool, i) => (
+                    {t.tools[stage].map((_, i) => (
                       <li key={i} className="border-b border-line py-3 text-mark lg:py-[clamp(0.625rem,1.8vh,1rem)] lg:text-lg">
-                        {tool}
+                        <SameSize locale={locale} render={(l) => home[l].about.tools[stage][i]} />
                       </li>
                     ))}
                   </ul>
