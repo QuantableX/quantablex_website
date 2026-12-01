@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, build, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  docker:
+    name: Docker image smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image the homelab deploys
+        run: docker build -t quantablex-site:ci .
+      - name: Run it the way production does
+        run: |
+          docker run -d --name site --read-only \
+            --tmpfs /data:uid=65534,gid=65534 --tmpfs /config:uid=65534,gid=65534 \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            -p 127.0.0.1:8080:8080 quantablex-site:ci
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+      - name: Check status codes and headers
+        run: |
+          set -e
+          code() { curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8080$1"; }
+          test "$(code /)" = 200
+          test "$(code /de/)" = 200
+          test "$(code /privacy/)" = 200
+          test "$(code /de/datenschutz/)" = 200
+          test "$(code /.well-known/security.txt)" = 200
+          test "$(code /does-not-exist)" = 404
+          for p in / /does-not-exist; do
+            headers=$(curl -s -D - -o /dev/null "http://127.0.0.1:8080$p")
+            echo "$headers" | grep -qi '^content-security-policy:'
+            echo "$headers" | grep -qi '^x-frame-options: DENY'
+            echo "$headers" | grep -qi '^x-content-type-options: nosniff'
+          done
+      - name: Container log
+        if: always()
+        run: docker logs site
