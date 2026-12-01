@@ -29,14 +29,14 @@ export const home: Record<Locale, HomeCopy> = {
     about: {
       heading: "Behind QuantableX",
       body: [
-        `QuantableX is the label of ${site.owner.name}, based in Germany.`,
+        `QuantableX is the label of ${site.owner.name}, your developer based in Germany.`,
         "Every product here goes through all three stages: the interface and its wordmarks are designed, the code is written, and the release is built, signed and shipped.",
       ],
       toolsLabel: "Tools by stage",
       tools: {
         Design: ["UI/UX design", "Design systems", "Branding and logos", "Web and desktop interfaces", "Motion and interaction design"],
         Develop: ["Full-stack development", "Frontend development", "Backend development", "Cross-platform desktop apps", "APIs and integrations"],
-        Deploy: ["CI/CD pipelines", "Automated testing", "Signed releases and auto-updates", "Cross-platform installers", "Release management"],
+        Deploy: ["CI/CD pipelines", "Automated testing", "Cross-platform installers", "Signed releases and auto-updates", "Release management"],
       },
     },
     contact: {
@@ -56,16 +56,16 @@ export const home: Record<Locale, HomeCopy> = {
     sections: "Abschnitte",
     project: { stack: "Stack", platforms: "Plattformen", parts: "Ausgewählte Apps" },
     about: {
-      heading: "Hinter QuantableX",
+      heading: "Über QuantableX",
       body: [
-        `QuantableX ist das Label von ${site.owner.name} aus Deutschland.`,
+        `QuantableX ist das Label von ${site.owner.name}, Ihr Entwickler aus Deutschland.`,
         "Jedes Produkt hier durchläuft alle drei Stufen: Oberfläche und Wortmarken werden gestaltet, der Code wird geschrieben, und das Release wird gebaut, signiert und ausgeliefert.",
       ],
       toolsLabel: "Werkzeuge je Stufe",
       tools: {
         Design: ["UI/UX-Design", "Designsysteme", "Branding und Logos", "Web- und Desktop-Oberflächen", "Motion- und Interaction-Design"],
         Develop: ["Full-Stack-Entwicklung", "Frontend-Entwicklung", "Backend-Entwicklung", "Plattformübergreifende Desktop-Apps", "APIs und Integrationen"],
-        Deploy: ["CI/CD-Pipelines", "Automatisierte Tests", "Signierte Releases und Auto-Updates", "Plattformübergreifende Installer", "Release-Management"],
+        Deploy: ["CI/CD-Pipelines", "Automatisierte Tests", "Plattformübergreifende Installer", "Signierte Releases und Auto-Updates", "Release-Management"],
       },
     },
     contact: {
