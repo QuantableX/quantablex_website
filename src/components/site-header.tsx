@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { ui } from "@/content/ui";
 import type { Locale } from "@/lib/i18n";
 import { LanguageSwitch } from "@/components/language-switch";
+import { SameSize } from "@/components/same-size";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { Wordmark, brandMark } from "@/components/wordmark";
 
@@ -11,12 +12,11 @@ import { Wordmark, brandMark } from "@/components/wordmark";
  * visibly underneath it.
  */
 export function SiteHeader({ locale, workId }: { locale: Locale; workId: string }) {
-  const t = ui[locale].nav;
   const links = [
-    { href: `#${workId}`, label: t.work },
-    { href: "#about", label: t.about },
-    { href: "#contact", label: t.contact },
-  ];
+    { href: `#${workId}`, key: "work" },
+    { href: "#about", key: "about" },
+    { href: "#contact", key: "contact" },
+  ] as const;
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50">
       <div className="mx-auto flex h-18 max-w-[90rem] items-center justify-between px-4 sm:px-8 lg:px-14">
@@ -31,7 +31,7 @@ export function SiteHeader({ locale, workId }: { locale: Locale; workId: string 
                   href={link.href}
                   className="inline-flex min-h-11 items-center text-sm font-normal uppercase tracking-label text-muted transition-colors hover:text-ink"
                 >
-                  {link.label}
+                  <SameSize locale={locale} render={(l) => ui[l].nav[link.key]} />
                 </a>
               </li>
             ))}

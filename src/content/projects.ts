@@ -70,7 +70,7 @@ export const projects: Project[] = [
     ],
     links: [
       {
-        label: { en: "Source on GitHub", de: "Quellcode auf GitHub" },
+        label: { en: "GitHub", de: "GitHub" },
         href: "https://github.com/QuantableX/QuantSuite",
         primary: true,
       },

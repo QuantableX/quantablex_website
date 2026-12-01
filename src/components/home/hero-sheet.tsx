@@ -3,6 +3,7 @@ import { home, stages } from "@/content/home";
 import { site } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
 import { ArrowRight } from "@/components/icons";
+import { SameSize } from "@/components/same-size";
 import { Wordmark, brandWordmark } from "@/components/wordmark";
 
 /**
@@ -10,7 +11,6 @@ import { Wordmark, brandWordmark } from "@/components/wordmark";
  * wall of rows that a white slab runs through (CSS only, see .stage-*).
  */
 export function HeroSheet({ locale, firstProjectId }: { locale: Locale; firstProjectId: string }) {
-  const t = home[locale];
   return (
     <section id="top" data-tone="ground" aria-labelledby="hero-title" className="sheet">
       <div className="sheet-inner flex flex-col">
@@ -23,7 +23,7 @@ export function HeroSheet({ locale, firstProjectId }: { locale: Locale; firstPro
             />
           </h1>
           <p className="hero-rise mt-6 max-w-[32ch] text-lg text-mark sm:mt-7 sm:text-[clamp(1.125rem,0.6rem+1.1vw,1.5rem)] [--rise-delay:120ms]">
-            {t.intro}
+            <SameSize locale={locale} render={(l) => home[l].intro} />
           </p>
 
           <ol aria-label={site.tagline} className="stage-wall mt-12 border-t border-line sm:mt-[clamp(2.5rem,7vh,5rem)]">
@@ -39,7 +39,7 @@ export function HeroSheet({ locale, firstProjectId }: { locale: Locale; firstPro
                     {stage}
                   </span>
                   <span className="stage-line block text-sm text-muted sm:max-w-[26ch] sm:text-right sm:text-base">
-                    {t.stageLines[stage]}
+                    <SameSize locale={locale} render={(l) => home[l].stageLines[stage]} />
                   </span>
                 </div>
               </li>
@@ -54,7 +54,7 @@ export function HeroSheet({ locale, firstProjectId }: { locale: Locale; firstPro
           <span aria-hidden="true" className="scroll-cue-track relative block h-11 w-[3px] overflow-hidden bg-line">
             <span className="scroll-cue-bar absolute inset-x-0 top-0 block h-4 bg-mark" />
           </span>
-          {t.seeWork}
+          <SameSize locale={locale} render={(l) => home[l].seeWork} />
           <ArrowRight className="size-4 rotate-90 transition-transform group-hover:translate-y-0.5" />
         </a>
 
