@@ -27,7 +27,9 @@ const ROTATE_MS = 10_000;
  * is on screen. A choice by hand restarts the 10 seconds. The pause button
  * stops it for good (WCAG 2.2.2), and keyboard focus inside holds it, so a
  * keyboard user is never moved on. Reduced motion keeps the rotation: its
- * cross-fade already is the reduced-motion form.
+ * cross-fade already is the reduced-motion form. While it plays, the selected
+ * row's hairline fills over the 10 seconds; the bar mounts with the timer, so
+ * both always start together.
  */
 export function AppSlideshow({ project, locale }: { project: Project; locale: Locale }) {
   const t = home[locale].project;
@@ -54,11 +56,12 @@ export function AppSlideshow({ project, locale }: { project: Project; locale: Lo
   }, []);
 
   // One timer per slide: any change of slide, by hand or by the timer, starts the next 10 seconds.
+  const running = playing && onScreen && !held && count > 1;
   useEffect(() => {
-    if (!playing || !onScreen || held || count < 2) return;
+    if (!running) return;
     const timer = window.setTimeout(() => setIndex((i) => (i + 1) % count), ROTATE_MS);
     return () => window.clearTimeout(timer);
-  }, [index, playing, onScreen, held, count]);
+  }, [index, running, count]);
 
   // Keyboard focus (focus-visible) holds the rotation; a mouse click does not.
   const onFocusIn = (event: FocusEvent<HTMLElement>) => setHeld(event.target.matches(":focus-visible"));
@@ -195,10 +198,14 @@ export function AppSlideshow({ project, locale }: { project: Project; locale: Lo
                   aria-controls={panelId}
                   tabIndex={active ? 0 : -1}
                   onClick={() => show(i)}
-                  className={`slide-tab group flex w-full items-center justify-between gap-6 border-b py-3.5 text-left lg:py-[clamp(0.625rem,1.6vh,1rem)] ${
-                    active ? "border-ink" : "border-line"
+                  className={`slide-tab group relative flex w-full items-center justify-between gap-6 border-b py-3.5 text-left lg:py-[clamp(0.625rem,1.6vh,1rem)] ${
+                    active && !running ? "border-ink" : "border-line"
                   }`}
                 >
+                  {/* Mounted with the timer (same deps), so it restarts whenever the 10 seconds do. */}
+                  {active && running ? (
+                    <span aria-hidden="true" className="slide-progress" style={{ animationDuration: `${ROTATE_MS}ms` }} />
+                  ) : null}
                   <Wordmark
                     src={part.wordmark}
                     name={part.name}
