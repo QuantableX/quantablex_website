@@ -36,11 +36,11 @@ export const home: Record<Locale, HomeCopy> = {
       tools: {
         Design: ["UI/UX design", "Design systems", "Branding and logos", "Web and desktop interfaces", "Motion and interaction design"],
         Develop: ["Full-stack development", "Frontend development", "Backend development", "Cross-platform desktop apps", "APIs and integrations"],
-        Deploy: ["CI/CD pipelines", "Automated testing", "Cross-platform installers", "Signed releases and auto-updates", "Release management"],
+        Deploy: ["CI/CD pipelines", "Automated testing", "Release management", "Signed releases and auto-updates", "Cross-platform installers"],
       },
     },
     contact: {
-      body: "Find QuantableX on GitHub and LinkedIn.",
+      body: "Find QuantableX on social media.",
       github: "github.com/QuantableX",
       linkedin: site.owner.name,
     },
@@ -65,11 +65,11 @@ export const home: Record<Locale, HomeCopy> = {
       tools: {
         Design: ["UI/UX-Design", "Designsysteme", "Branding und Logos", "Web- und Desktop-Oberflächen", "Motion- und Interaction-Design"],
         Develop: ["Full-Stack-Entwicklung", "Frontend-Entwicklung", "Backend-Entwicklung", "Plattformübergreifende Desktop-Apps", "APIs und Integrationen"],
-        Deploy: ["CI/CD-Pipelines", "Automatisierte Tests", "Plattformübergreifende Installer", "Signierte Releases und Auto-Updates", "Release-Management"],
+        Deploy: ["CI/CD-Pipelines", "Automatisierte Tests", "Release-Management", "Signierte Releases und Auto-Updates", "Plattformübergreifende Installer"],
       },
     },
     contact: {
-      body: "QuantableX auf GitHub und LinkedIn.",
+      body: "QuantableX in den sozialen Medien.",
       github: "github.com/QuantableX",
       linkedin: site.owner.name,
     },
