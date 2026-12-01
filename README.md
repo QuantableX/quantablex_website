@@ -53,7 +53,7 @@ docker build -t quantablex-site .
 docker run --rm -p 8080:8080 quantablex-site   # http://localhost:8080
 ```
 
-The image builds the static export and serves it with [Caddy](https://caddyserver.com) as an unprivileged user. It sends security headers, caches hashed assets for a year and answers unknown paths with the site's own 404 page. It keeps no access log, so no visitor IP addresses are stored. TLS is handled in front of the container.
+The image builds the static export and serves it with [Caddy](https://caddyserver.com) as an unprivileged user. It sends security headers (including a Content Security Policy) on every response, 404s included, caches hashed assets for a year and answers unknown paths with the site's own 404 page. A `security.txt` names the contact for security reports. It keeps no access log, so no visitor IP addresses are stored. TLS is handled in front of the container.
 
 ## Where to change things
 

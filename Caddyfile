@@ -4,32 +4,48 @@
 	persist_config off
 }
 
+# Security headers for every response, error pages included.
+# The CSP allows inline scripts and styles because the static Next export
+# inlines its bootstrap data; everything else may only come from this site.
+(security_headers) {
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+		Cross-Origin-Opener-Policy same-origin
+		Cross-Origin-Resource-Policy same-origin
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		-Server
+	}
+}
+
 # Plain HTTP on 8080: TLS ends in front of this container.
 # There is deliberately no access log, so no visitor IP addresses are stored.
 :8080 {
 	root * /srv
 	encode zstd gzip
-
-	header {
-		X-Content-Type-Options nosniff
-		Referrer-Policy strict-origin-when-cross-origin
-		X-Frame-Options DENY
-		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		-Server
-	}
+	import security_headers
 
 	# Build output under /_next/static/ carries a content hash in its name.
+	# Deferred (>): only files that exist get the long cache, never a 404.
 	@hashed path /_next/static/*
-	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	header @hashed >Cache-Control "public, max-age=31536000, immutable"
 
 	# trailingSlash export: /privacy/ is privacy/index.html; /privacy redirects there.
 	file_server
 
 	handle_errors {
+		import security_headers
+		header Cache-Control "no-cache"
+
 		@notFound expression {err.status_code} == 404
 		handle @notFound {
 			rewrite * /404.html
 			file_server
+		}
+		handle {
+			respond "{err.status_code} {err.status_text}" {err.status_code}
 		}
 	}
 }
