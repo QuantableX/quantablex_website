@@ -550,13 +550,13 @@ html[data-theme="light"] {
     outline-offset: 2px;
   }
 
-  /* While the slideshow plays, the selected row's hairline fills with ink
-     over the slide's 10 seconds (AppSlideshow sets the duration). It sits on
-     the 1px hairline and is 2px tall, so it reads as a bar, not a rule. */
+  /* While the slideshow plays, the hairline above the parts list fills with
+     ink over the slide's 10 seconds (AppSlideshow sets the duration). It sits
+     on the 1px hairline and is 2px tall, so it reads as a bar, not a rule. */
   .slide-progress {
     position: absolute;
+    top: 0;
     right: 0;
-    bottom: -1px;
     left: 0;
     height: 2px;
     background: var(--color-ink);
