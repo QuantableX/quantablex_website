@@ -26,9 +26,12 @@ export default function GlobalNotFound() {
           <a href={path("home", "en")} aria-label={site.name} className="absolute left-4 top-6 py-3 sm:left-8 lg:left-14">
             <Wordmark src={brandWordmark} name={site.name} className="h-5 sm:h-6" />
           </a>
-          <p aria-hidden="true" className="text-[clamp(7rem,22vw,16rem)] font-medium leading-none tracking-tighter text-line-strong">
-            404
-          </p>
+          {/* Ghost numeral, pure decoration: drawn as generated content, so it
+              is not page text (the headings below say what happened). */}
+          <div
+            aria-hidden="true"
+            className="text-[clamp(7rem,22vw,16rem)] font-medium leading-none tracking-tighter text-line-strong before:content-['404']"
+          />
           <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-16">
             {(["en", "de"] as const).map((locale) => {
               const t = ui[locale].notFound;
